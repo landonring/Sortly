@@ -5,7 +5,7 @@
 # Sortwell
 
 <p align="center">
-  <a href="https://github.com/landonring/Mac-Organizer/releases/latest"><img alt="Download the latest release" src="https://img.shields.io/badge/download-latest_release-2ea44f?style=for-the-badge"></a>
+  <a href="https://github.com/landonring/Sortwell/releases/latest"><img alt="Download the latest release" src="https://img.shields.io/badge/download-latest_release-2ea44f?style=for-the-badge"></a>
   <img alt="macOS 13 or later" src="https://img.shields.io/badge/macOS-13%2B-1f6feb?style=for-the-badge">
   <img alt="Universal binary" src="https://img.shields.io/badge/Intel_%2B_Apple_Silicon-universal-8b949e?style=for-the-badge">
   <img alt="No dependencies" src="https://img.shields.io/badge/dependencies-none-brightgreen?style=for-the-badge">
@@ -73,6 +73,11 @@ or undo a move to put it back.
 **Totals that add up**
 Files sorted, bytes moved, and roughly how much time you got back — overall and per rule.
 
+**Updates in place**
+When a new release is out, a small window appears with what changed and an **Update** button. It
+downloads the release, checks it against the published checksum, verifies the signature, then swaps
+the app and reopens it — no terminal, no dragging to the Trash.
+
 **Looks how you want**
 Five palettes plus free colour pickers for the accent and second colour. The window, the rule
 badges, the app icon and the menu-bar icon all follow the palette; change it and they repaint live.
@@ -91,7 +96,7 @@ badges, the app icon and the menu-bar icon all follow the palette; change it and
 One command in Terminal. Copy it, paste it, press Return.
 
 ```bash
-curl -fsSL https://github.com/landonring/Mac-Organizer/releases/latest/download/install.sh | bash
+curl -fsSL https://github.com/landonring/Sortwell/releases/latest/download/install.sh | bash
 ```
 
 That's the whole install. It takes a few seconds and puts **Sortwell.app** in `/Applications`,
@@ -109,8 +114,19 @@ What the script does, so there are no surprises:
 
 ### Updating
 
-Run the same command again. It fetches whichever release is newest, keeps your rules, and swaps the
-app.
+Sortwell watches its own GitHub releases: it checks shortly after launch and every six hours after
+that. When something newer is out, a small window appears with the release notes and an **Update**
+button. It downloads `Sortwell-<version>.zip`, checks it against the published `SHA256SUMS`,
+verifies the app's signature, swaps the bundle and reopens itself. Your rules, history and totals
+are untouched. You can ask any time from the menu bar → **Check for Updates…**, or from Settings.
+
+The terminal command still does the same thing by hand:
+
+```bash
+curl -fsSL https://github.com/landonring/Sortwell/releases/latest/download/install.sh | bash
+```
+
+It fetches whichever release is newest and keeps your rules.
 
 ### Uninstalling
 
@@ -118,14 +134,14 @@ The installer is the uninstaller — there's no `install.sh` file on your Mac to
 (it was streamed straight into `bash`), so pipe it with the flag:
 
 ```bash
-curl -fsSL https://github.com/landonring/Mac-Organizer/releases/latest/download/install.sh | bash -s -- --uninstall
+curl -fsSL https://github.com/landonring/Sortwell/releases/latest/download/install.sh | bash -s -- --uninstall
 ```
 
 That quits the app, deletes `/Applications/Sortwell.app`, and removes the login
 item. Your rules and history stay put — add `--purge` to delete those too:
 
 ```bash
-curl -fsSL https://github.com/landonring/Mac-Organizer/releases/latest/download/install.sh | bash -s -- --uninstall --purge
+curl -fsSL https://github.com/landonring/Sortwell/releases/latest/download/install.sh | bash -s -- --uninstall --purge
 ```
 
 If you do have the script on disk (after cloning the repo), `bash install.sh
@@ -212,8 +228,10 @@ Everything is plain JSON in one folder — nothing hidden, nothing synced anywhe
 Settings → **Reveal Data Folder** opens it. Copy it to move your setup to another Mac. Delete it to
 start from scratch.
 
-Sortwell never reads file *contents*, never talks to the network, and has no accounts, no
-telemetry, and no update pings.
+Sortwell never reads file *contents*, has no accounts and no telemetry. The only network request it
+ever makes is that version check against GitHub's release feed — it sends the request and nothing
+else, no identifier, no file names, nothing about your rules. Ignore the prompt and it keeps
+working exactly as it does now.
 
 ---
 
@@ -227,9 +245,10 @@ telemetry, and no update pings.
 | It doesn't start after login | Turn **Open at login** off and on again in Settings — macOS sometimes drops the login item when the app is replaced. |
 | Two files want the same name | That's the **If that name already exists** option at the bottom of the rule: *Keep both*, *Replace*, or *Skip*. |
 | A move needs reversing | Activity pane → find the file → **Undo**. |
+| **Update** fails | The app has to be somewhere it can replace itself — `/Applications` is fine. If it still fails, run the one-line install command again; your rules stay. |
 | "Sortwell is damaged" | The zip was unpacked and edited. Reinstall with `install.sh`, which verifies the signature. |
 
-Still stuck? [Open an issue](https://github.com/landonring/Mac-Organizer/issues) with your macOS
+Still stuck? [Open an issue](https://github.com/landonring/Sortwell/issues) with your macOS
 version and what the rule looked like.
 
 ---
@@ -240,8 +259,8 @@ Requires macOS 13 or later, Xcode or the Command Line Tools, and nothing else �
 package dependencies.
 
 ```bash
-git clone https://github.com/landonring/Mac-Organizer.git
-cd Mac-Organizer
+git clone https://github.com/landonring/Sortwell.git
+cd Sortwell
 ./build.sh
 ```
 

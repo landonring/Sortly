@@ -22,6 +22,8 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate, NSMe
     private let windowState = WindowState()
     private var frameBeforeFill: NSRect?
     private var paletteCancellable: AnyCancellable?
+    private var updateCancellable: AnyCancellable?
+    private let updateWindow = UpdateWindowController()
 
     // MARK: - Launch
 
@@ -38,6 +40,18 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate, NSMe
         paletteCancellable = ThemePalette.shared.objectWillChange.sink { [weak self] _ in
             DispatchQueue.main.async { self?.applyBranding() }
         }
+
+        updateCancellable = UpdateChecker.shared.$state
+            .receive(on: RunLoop.main)
+            .sink { [weak self] state in
+                guard let self else { return }
+                if UpdateChecker.shared.showsPrompt {
+                    self.updateWindow.present(for: state)
+                } else {
+                    self.updateWindow.dismiss()
+                }
+            }
+        UpdateChecker.shared.startAutomaticChecks()
         showWindow()
     }
 
@@ -134,6 +148,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate, NSMe
         menu.addItem(login)
 
         menu.addItem(.separator())
+        menu.addItem(entry("Check for Updates…", #selector(checkForUpdates)))
         menu.addItem(entry("About Sortwell", #selector(showAbout)))
         menu.addItem(entry("Quit Sortwell", #selector(quitApp), key: "q"))
     }
@@ -293,6 +308,10 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate, NSMe
 
     @objc private func toggleLaunchAtLogin() {
         LoginItemManager.shared.setEnabled(!LoginItemManager.shared.isEnabled)
+    }
+
+    @objc private func checkForUpdates() {
+        UpdateChecker.shared.check(manual: true)
     }
 
     @objc private func showAbout() {

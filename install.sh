@@ -14,7 +14,7 @@ APP_NAME="Sortwell"
 EXECUTABLE="Sortwell"
 BUNDLE_ID="com.landonring.sortwell"
 VERSION="${SORTWELL_VERSION:-1.1.0}"
-DEFAULT_BASE_URL="https://github.com/landonring/Mac-Organizer/releases/latest/download"
+DEFAULT_BASE_URL="https://github.com/landonring/Sortwell/releases/latest/download"
 BASE_URL="${SORTWELL_BASE_URL:-$DEFAULT_BASE_URL}"
 
 PREFIX=""

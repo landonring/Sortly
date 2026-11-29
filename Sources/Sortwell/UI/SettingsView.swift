@@ -165,9 +165,17 @@ struct SettingsView: View {
     private var aboutSection: some View {
         VStack(alignment: .leading, spacing: 4) {
             FieldLabel(text: "About")
-            Text("Sortwell \(version) · runs in the menu bar")
-                .font(.system(size: 11))
-                .foregroundStyle(.secondary)
+            HStack(spacing: 10) {
+                Text("Sortwell \(version) · runs in the menu bar")
+                    .font(.system(size: 11))
+                    .foregroundStyle(.secondary)
+                Button("Check for Updates…") {
+                    UpdateChecker.shared.check(manual: true)
+                }
+                .buttonStyle(.plain)
+                .font(.system(size: 11, weight: .medium))
+                .foregroundStyle(palette.accent)
+            }
             Text("Rules, activity and totals live in ~/Library/Application Support/Sortwell.")
                 .font(.system(size: 10))
                 .foregroundStyle(.tertiary)
