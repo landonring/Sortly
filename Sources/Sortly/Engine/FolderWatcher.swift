@@ -5,7 +5,7 @@ import CoreServices
 final class FolderWatcher {
     let path: String
     private var stream: FSEventStreamRef?
-    private let queue = DispatchQueue(label: "com.landonring.sortwell.fsevents", qos: .utility)
+    private let queue = DispatchQueue(label: "com.landonring.sortly.fsevents", qos: .utility)
     private var onPaths: (([String]) -> Void)?
 
     init?(path: String, onChange: @escaping ([String]) -> Void) {
@@ -30,7 +30,7 @@ final class FolderWatcher {
         )
         guard let created = FSEventStreamCreate(
             kCFAllocatorDefault,
-            sortwellEventCallback,
+            sortlyEventCallback,
             &context,
             [path] as CFArray,
             FSEventStreamEventId(kFSEventStreamEventIdSinceNow),
@@ -74,7 +74,7 @@ final class FolderWatcher {
     }
 }
 
-private func sortwellEventCallback(
+private func sortlyEventCallback(
     _ stream: ConstFSEventStreamRef,
     _ info: UnsafeMutableRawPointer?,
     _ numEvents: Int,

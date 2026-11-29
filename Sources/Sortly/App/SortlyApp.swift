@@ -3,7 +3,7 @@ import AppKit
 import Combine
 
 @main
-struct SortwellApp: App {
+struct SortlyApp: App {
     @NSApplicationDelegateAdaptor(AppDelegate.self) private var delegate
 
     var body: some Scene {
@@ -77,14 +77,14 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate, NSMe
         mainMenu.addItem(appItem)
         let appMenu = NSMenu()
         appMenu.addItem(
-            withTitle: "About Sortwell",
+            withTitle: "About Sortly",
             action: #selector(NSApplication.orderFrontStandardAboutPanel(_:)),
             keyEquivalent: ""
         )
         appMenu.addItem(.separator())
-        appMenu.addItem(withTitle: "Hide Sortwell", action: #selector(NSApplication.hide(_:)), keyEquivalent: "h")
+        appMenu.addItem(withTitle: "Hide Sortly", action: #selector(NSApplication.hide(_:)), keyEquivalent: "h")
         appMenu.addItem(.separator())
-        appMenu.addItem(withTitle: "Quit Sortwell", action: #selector(NSApplication.terminate(_:)), keyEquivalent: "q")
+        appMenu.addItem(withTitle: "Quit Sortly", action: #selector(NSApplication.terminate(_:)), keyEquivalent: "q")
         appItem.submenu = appMenu
 
         // Without these, ⌘C/⌘V/⌘A don't work inside text fields.
@@ -116,7 +116,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate, NSMe
         let item = NSStatusBar.system.statusItem(withLength: NSStatusItem.squareLength)
         if let button = item.button {
             button.image = AppIconRenderer.statusIcon(color: NSColor(Theme.accent))
-            button.toolTip = "Sortwell"
+            button.toolTip = "Sortly"
         }
         let menu = NSMenu()
         menu.delegate = self
@@ -131,7 +131,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate, NSMe
         menu.addItem(entry(summaryLine, nil, enabled: false))
         menu.addItem(.separator())
 
-        menu.addItem(entry("Open Sortwell", #selector(openFromMenu), key: "o"))
+        menu.addItem(entry("Open Sortly", #selector(openFromMenu), key: "o"))
         menu.addItem(entry(store.isPaused ? "Resume Watching" : "Pause Watching", #selector(togglePause)))
         menu.addItem(entry("Scan Folders Now", #selector(scanNow), enabled: !store.isPaused && !store.activeRules.isEmpty))
         menu.addItem(entry("Show Resource Use", #selector(openSystemFromMenu)))
@@ -149,8 +149,8 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate, NSMe
 
         menu.addItem(.separator())
         menu.addItem(entry("Check for Updates…", #selector(checkForUpdates)))
-        menu.addItem(entry("About Sortwell", #selector(showAbout)))
-        menu.addItem(entry("Quit Sortwell", #selector(quitApp), key: "q"))
+        menu.addItem(entry("About Sortly", #selector(showAbout)))
+        menu.addItem(entry("Quit Sortly", #selector(quitApp), key: "q"))
     }
 
     private func entry(_ title: String, _ action: Selector?, key: String = "", enabled: Bool = true) -> NSMenuItem {
@@ -393,7 +393,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate, NSMe
         panel.hasShadow = true
         panel.isMovableByWindowBackground = true
         panel.minSize = NSSize(width: 940, height: 660)
-        panel.title = "Sortwell"
+        panel.title = "Sortly"
         panel.isReleasedWhenClosed = false
         panel.delegate = self
         panel.collectionBehavior = [.moveToActiveSpace, .fullScreenPrimary]

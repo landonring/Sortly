@@ -146,7 +146,7 @@ struct UpdateCard: View {
 
         case .downloading(let version, let progress):
             VStack(alignment: .leading, spacing: 9) {
-                Text("Downloading Sortwell \(version)…")
+                Text("Downloading Sortly \(version)…")
                     .font(.system(size: 11.5))
                     .foregroundStyle(.secondary)
                 ProgressView(value: progress)
@@ -161,11 +161,11 @@ struct UpdateCard: View {
             VStack(alignment: .leading, spacing: 9) {
                 HStack(spacing: 9) {
                     ProgressView().controlSize(.small)
-                    Text("Installing Sortwell \(version)…")
+                    Text("Installing Sortly \(version)…")
                         .font(.system(size: 11.5))
                         .foregroundStyle(.secondary)
                 }
-                Text("Sortwell will quit and reopen by itself. Your rules and history stay where they are.")
+                Text("Sortly will quit and reopen by itself. Your rules and history stay where they are.")
                     .font(.system(size: 10))
                     .foregroundStyle(.tertiary)
                     .fixedSize(horizontal: false, vertical: true)
@@ -230,13 +230,13 @@ struct UpdateCard: View {
         case .idle, .checking:
             return "Checking for updates"
         case .upToDate:
-            return "Sortwell is up to date"
+            return "Sortly is up to date"
         case .available(let release):
-            return "Sortwell \(release.version) is available"
+            return "Sortly \(release.version) is available"
         case .downloading(let version, _):
-            return "Updating to Sortwell \(version)"
+            return "Updating to Sortly \(version)"
         case .installing(let version):
-            return "Installing Sortwell \(version)"
+            return "Installing Sortly \(version)"
         case .failed:
             return "Update couldn't finish"
         }

@@ -1,11 +1,11 @@
 <p align="center">
-  <img src="Sources/Sortwell/Resources/icon-1024.png" alt="Sortwell app icon" width="144">
+  <img src="Sources/Sortly/Resources/icon-1024.png" alt="Sortly app icon" width="144">
 </p>
 
-# Sortwell
+# Sortly
 
 <p align="center">
-  <a href="https://github.com/landonring/Sortwell/releases/latest"><img alt="Download the latest release" src="https://img.shields.io/badge/download-latest_release-2ea44f?style=for-the-badge"></a>
+  <a href="https://github.com/landonring/Sortly/releases/latest"><img alt="Download the latest release" src="https://img.shields.io/badge/download-latest_release-2ea44f?style=for-the-badge"></a>
   <img alt="macOS 13 or later" src="https://img.shields.io/badge/macOS-13%2B-1f6feb?style=for-the-badge">
   <img alt="Universal binary" src="https://img.shields.io/badge/Intel_%2B_Apple_Silicon-universal-8b949e?style=for-the-badge">
   <img alt="No dependencies" src="https://img.shields.io/badge/dependencies-none-brightgreen?style=for-the-badge">
@@ -18,7 +18,7 @@
 </p>
 
 <p align="center">
-  <img src="docs/rules.png" alt="Sortwell main window with the 3D prints rule open" width="860">
+  <img src="docs/rules.png" alt="Sortly main window with the 3D prints rule open" width="860">
 </p>
 
 ---
@@ -30,7 +30,7 @@ you call the one where screenshots pile up. You know what should happen to each 
 goes with the other 3D prints, the invoice goes to accounting, the screenshot goes to the folder you
 actually look in — but doing it by hand is the kind of five-second chore you never get around to.
 
-Sortwell is that chore, removed. You describe a rule once:
+Sortly is that chore, removed. You describe a rule once:
 
 > *"When a file ending in `3mf, step, stl` arrives in **Desktop**, move it to **3D Prints**."*
 
@@ -96,15 +96,15 @@ badges, the app icon and the menu-bar icon all follow the palette; change it and
 One command in Terminal. Copy it, paste it, press Return.
 
 ```bash
-curl -fsSL https://github.com/landonring/Sortwell/releases/latest/download/install.sh | bash
+curl -fsSL https://github.com/landonring/Sortly/releases/latest/download/install.sh | bash
 ```
 
-That's the whole install. It takes a few seconds and puts **Sortwell.app** in `/Applications`,
+That's the whole install. It takes a few seconds and puts **Sortly.app** in `/Applications`,
 then launches it.
 
 What the script does, so there are no surprises:
 
-1. Downloads `Sortwell-<version>.zip` from the latest release.
+1. Downloads `Sortly-<version>.zip` from the latest release.
 2. Checks it against the published `SHA256SUMS` and stops if they don't match.
 3. Verifies the app's code signature.
 4. Replaces any older copy in `/Applications` and opens the app.
@@ -114,16 +114,16 @@ What the script does, so there are no surprises:
 
 ### Updating
 
-Sortwell watches its own GitHub releases: it checks shortly after launch and every six hours after
+Sortly watches its own GitHub releases: it checks shortly after launch and every six hours after
 that. When something newer is out, a small window appears with the release notes and an **Update**
-button. It downloads `Sortwell-<version>.zip`, checks it against the published `SHA256SUMS`,
+button. It downloads `Sortly-<version>.zip`, checks it against the published `SHA256SUMS`,
 verifies the app's signature, swaps the bundle and reopens itself. Your rules, history and totals
 are untouched. You can ask any time from the menu bar → **Check for Updates…**, or from Settings.
 
 The terminal command still does the same thing by hand:
 
 ```bash
-curl -fsSL https://github.com/landonring/Sortwell/releases/latest/download/install.sh | bash
+curl -fsSL https://github.com/landonring/Sortly/releases/latest/download/install.sh | bash
 ```
 
 It fetches whichever release is newest and keeps your rules.
@@ -134,14 +134,14 @@ The installer is the uninstaller — there's no `install.sh` file on your Mac to
 (it was streamed straight into `bash`), so pipe it with the flag:
 
 ```bash
-curl -fsSL https://github.com/landonring/Sortwell/releases/latest/download/install.sh | bash -s -- --uninstall
+curl -fsSL https://github.com/landonring/Sortly/releases/latest/download/install.sh | bash -s -- --uninstall
 ```
 
-That quits the app, deletes `/Applications/Sortwell.app`, and removes the login
+That quits the app, deletes `/Applications/Sortly.app`, and removes the login
 item. Your rules and history stay put — add `--purge` to delete those too:
 
 ```bash
-curl -fsSL https://github.com/landonring/Sortwell/releases/latest/download/install.sh | bash -s -- --uninstall --purge
+curl -fsSL https://github.com/landonring/Sortly/releases/latest/download/install.sh | bash -s -- --uninstall --purge
 ```
 
 If you do have the script on disk (after cloning the repo), `bash install.sh
@@ -160,14 +160,14 @@ works with a free Apple developer certificate. If the app ever does complain (fo
 you copied it from a download by hand), clear it with:
 
 ```bash
-xattr -dr com.apple.quarantine "/Applications/Sortwell.app"
+xattr -dr com.apple.quarantine "/Applications/Sortly.app"
 ```
 
 ---
 
 ## Your first rule
 
-1. Click the Sortwell icon in the menu bar and choose **Open window** (or click the app in
+1. Click the Sortly icon in the menu bar and choose **Open window** (or click the app in
    `/Applications`).
 2. Press **+** in the top-right corner.
 3. Under **When a file arrives in**, click **Change** and pick the folder to watch — **Desktop** is
@@ -219,7 +219,7 @@ break, and **Quit**.
 Everything is plain JSON in one folder — nothing hidden, nothing synced anywhere:
 
 ```
-~/Library/Application Support/Sortwell/
+~/Library/Application Support/Sortly/
 ├── rules.json      your rules
 ├── activity.json   the log of moves (with the info needed to undo them)
 └── stats.json      running totals
@@ -228,7 +228,7 @@ Everything is plain JSON in one folder — nothing hidden, nothing synced anywhe
 Settings → **Reveal Data Folder** opens it. Copy it to move your setup to another Mac. Delete it to
 start from scratch.
 
-Sortwell never reads file *contents*, has no accounts and no telemetry. The only network request it
+Sortly never reads file *contents*, has no accounts and no telemetry. The only network request it
 ever makes is that version check against GitHub's release feed — it sends the request and nothing
 else, no identifier, no file names, nothing about your rules. Ignore the prompt and it keeps
 working exactly as it does now.
@@ -240,15 +240,15 @@ working exactly as it does now.
 | Symptom | Fix |
 |---|---|
 | Nothing moves when a file arrives | Check the rule's switch is on and the app isn't **Paused** (menu bar → Pause / Resume). Then confirm the source folder is the one the file actually landed in. |
-| Files are ignored in Desktop or Downloads | macOS denied folder access. System Settings → Privacy & Security → **Files and Folders** → Sortwell → enable the folder (or run it once and click **Allow** on the prompt). |
+| Files are ignored in Desktop or Downloads | macOS denied folder access. System Settings → Privacy & Security → **Files and Folders** → Sortly → enable the folder (or run it once and click **Allow** on the prompt). |
 | "Apple could not verify…" | The app was copied from a download without going through `install.sh`, so it kept its quarantine flag. Run the `xattr` command above, or reinstall with the script. |
 | It doesn't start after login | Turn **Open at login** off and on again in Settings — macOS sometimes drops the login item when the app is replaced. |
 | Two files want the same name | That's the **If that name already exists** option at the bottom of the rule: *Keep both*, *Replace*, or *Skip*. |
 | A move needs reversing | Activity pane → find the file → **Undo**. |
 | **Update** fails | The app has to be somewhere it can replace itself — `/Applications` is fine. If it still fails, run the one-line install command again; your rules stay. |
-| "Sortwell is damaged" | The zip was unpacked and edited. Reinstall with `install.sh`, which verifies the signature. |
+| "Sortly is damaged" | The zip was unpacked and edited. Reinstall with `install.sh`, which verifies the signature. |
 
-Still stuck? [Open an issue](https://github.com/landonring/Sortwell/issues) with your macOS
+Still stuck? [Open an issue](https://github.com/landonring/Sortly/issues) with your macOS
 version and what the rule looked like.
 
 ---
@@ -259,16 +259,16 @@ Requires macOS 13 or later, Xcode or the Command Line Tools, and nothing else �
 package dependencies.
 
 ```bash
-git clone https://github.com/landonring/Sortwell.git
-cd Sortwell
+git clone https://github.com/landonring/Sortly.git
+cd Sortly
 ./build.sh
 ```
 
 `build.sh` produces `dist/`:
 
 ```
-dist/Sortwell.app          ready to run
-dist/Sortwell-1.1.0.zip    the release artifact
+dist/Sortly.app          ready to run
+dist/Sortly-1.1.0.zip    the release artifact
 dist/SHA256SUMS            its checksum
 ```
 
@@ -288,15 +288,15 @@ on both Intel and Apple Silicon.
 To notarize:
 
 ```bash
-xcrun notarytool store-credentials sortwell \
+xcrun notarytool store-credentials sortly \
   --apple-id you@example.com --team-id XXXXXXXXXX --password app-specific-password
-NOTARY_PROFILE=sortwell ./build.sh
+NOTARY_PROFILE=sortly ./build.sh
 ```
 
 ### Installing a build you made
 
 ```bash
-bash install.sh "dist/Sortwell-1.1.0.zip"
+bash install.sh "dist/Sortly-1.1.0.zip"
 ```
 
 The same script that people download, pointed at a local file. It checks the checksum and signature
@@ -307,7 +307,7 @@ before touching `/Applications`.
 Attach these three files to a GitHub release tagged `vX.Y.Z`:
 
 - `install.sh`
-- `Sortwell-X.Y.Z.zip`
+- `Sortly-X.Y.Z.zip`
 - `SHA256SUMS`
 
 That's what the one-line installer downloads, so a release without them leaves the install command
@@ -316,7 +316,7 @@ pointing at nothing.
 ### Project layout
 
 ```
-Sources/Sortwell/
+Sources/Sortly/
 ├── App/        app lifecycle, menu bar, window, runtime icon drawing
 ├── Engine/     folder watching, matching, moving, sweeps
 ├── Models/     Rule, ActivityEntry, SortingStats
@@ -332,7 +332,7 @@ Sources/Sortwell/
 
 **Free to download and use. Not free to republish.**
 
-You can download Sortwell, install it on as many Macs as you own or control, use it for
+You can download Sortly, install it on as many Macs as you own or control, use it for
 personal or internal work, keep it forever, and read or modify the source for your own private use —
 all at no cost.
 

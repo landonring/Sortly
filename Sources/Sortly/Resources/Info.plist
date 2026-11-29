@@ -3,13 +3,13 @@
 <plist version="1.0">
 <dict>
 	<key>CFBundleName</key>
-	<string>Sortwell</string>
+	<string>Sortly</string>
 	<key>CFBundleDisplayName</key>
-	<string>Sortwell</string>
+	<string>Sortly</string>
 	<key>CFBundleExecutable</key>
-	<string>Sortwell</string>
+	<string>Sortly</string>
 	<key>CFBundleIdentifier</key>
-	<string>com.landonring.sortwell</string>
+	<string>com.landonring.sortly</string>
 	<key>CFBundleIconFile</key>
 	<string>AppIcon</string>
 	<key>CFBundlePackageType</key>
@@ -31,12 +31,12 @@
 	<key>NSHumanReadableCopyright</key>
 	<string>Made for your Mac.</string>
 	<key>NSDesktopFolderUsageDescription</key>
-	<string>Sortwell moves files that match your rules out of your Desktop folder.</string>
+	<string>Sortly moves files that match your rules out of your Desktop folder.</string>
 	<key>NSDocumentsFolderUsageDescription</key>
-	<string>Sortwell moves files that match your rules out of your Documents folder.</string>
+	<string>Sortly moves files that match your rules out of your Documents folder.</string>
 	<key>NSDownloadsFolderUsageDescription</key>
-	<string>Sortwell moves files that match your rules out of your Downloads folder.</string>
+	<string>Sortly moves files that match your rules out of your Downloads folder.</string>
 	<key>NSRemovableVolumesUsageDescription</key>
-	<string>Sortwell watches folders on removable drives you point it at.</string>
+	<string>Sortly watches folders on removable drives you point it at.</string>
 </dict>
 </plist>

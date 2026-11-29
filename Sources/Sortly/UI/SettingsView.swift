@@ -166,7 +166,7 @@ struct SettingsView: View {
         VStack(alignment: .leading, spacing: 4) {
             FieldLabel(text: "About")
             HStack(spacing: 10) {
-                Text("Sortwell \(version) · runs in the menu bar")
+                Text("Sortly \(version) · runs in the menu bar")
                     .font(.system(size: 11))
                     .foregroundStyle(.secondary)
                 Button("Check for Updates…") {
@@ -176,7 +176,7 @@ struct SettingsView: View {
                 .font(.system(size: 11, weight: .medium))
                 .foregroundStyle(palette.accent)
             }
-            Text("Rules, activity and totals live in ~/Library/Application Support/Sortwell.")
+            Text("Rules, activity and totals live in ~/Library/Application Support/Sortly.")
                 .font(.system(size: 10))
                 .foregroundStyle(.tertiary)
                 .fixedSize(horizontal: false, vertical: true)

@@ -3,12 +3,12 @@ import Combine
 
 enum SupportPaths {
     static var directory: URL {
-        if let override = ProcessInfo.processInfo.environment["SORTWELL_SUPPORT_DIR"], !override.isEmpty {
+        if let override = ProcessInfo.processInfo.environment["SORTLY_SUPPORT_DIR"], !override.isEmpty {
             return URL(fileURLWithPath: override, isDirectory: true)
         }
         let base = FileManager.default.urls(for: .applicationSupportDirectory, in: .userDomainMask).first
             ?? FileManager.default.homeDirectoryForCurrentUser.appendingPathComponent("Library/Application Support", isDirectory: true)
-        return base.appendingPathComponent("Sortwell", isDirectory: true)
+        return base.appendingPathComponent("Sortly", isDirectory: true)
     }
 
     static var rulesFile: URL { directory.appendingPathComponent("rules.json") }
@@ -69,8 +69,8 @@ final class RuleStore: ObservableObject {
 
     weak var engine: RuleEngine?
 
-    private static let pausedKey = "Sortwell.isPaused"
-    private static let idleKey = "Sortwell.idleMinutes"
+    private static let pausedKey = "Sortly.isPaused"
+    private static let idleKey = "Sortly.idleMinutes"
     private static let maxActivity = 500
     private var isLoading = false
     private var saveWork: DispatchWorkItem?
@@ -105,7 +105,7 @@ final class RuleStore: ObservableObject {
         if UserDefaults.standard.object(forKey: Self.idleKey) != nil {
             idleMinutes = UserDefaults.standard.integer(forKey: Self.idleKey)
         }
-        if let override = ProcessInfo.processInfo.environment["SORTWELL_IDLE_MINUTES"], let minutes = Int(override) {
+        if let override = ProcessInfo.processInfo.environment["SORTLY_IDLE_MINUTES"], let minutes = Int(override) {
             idleMinutes = minutes
         }
     }

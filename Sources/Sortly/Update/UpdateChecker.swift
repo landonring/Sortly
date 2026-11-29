@@ -5,8 +5,8 @@ import CryptoKit
 
 /// Where the app looks for new versions. If the repository ever moves, change these two lines.
 enum AppIdentity {
-    static let repository = "landonring/Sortwell"
-    static let bundleName = "Sortwell.app"
+    static let repository = "landonring/Sortly"
+    static let bundleName = "Sortly.app"
 
     static var currentVersion: String {
         Bundle.main.infoDictionary?["CFBundleShortVersionString"] as? String ?? "0.0.0"
@@ -66,9 +66,9 @@ enum UpdateError: LocalizedError {
         case .signatureFailed(let detail):
             return "The downloaded app's signature didn't verify. \(detail)"
         case .notWritable(let path):
-            return "Sortwell can't replace itself in \(path). Move it to /Applications, or reinstall with install.sh."
+            return "Sortly can't replace itself in \(path). Move it to /Applications, or reinstall with install.sh."
         case .translocated:
-            return "macOS is running Sortwell from a temporary location. Reinstall with install.sh to turn on in-app updates."
+            return "macOS is running Sortly from a temporary location. Reinstall with install.sh to turn on in-app updates."
         case .toolFailed(let detail):
             return detail
         }
@@ -176,7 +176,7 @@ final class UpdateChecker: ObservableObject {
     static func fetchLatestRelease() async throws -> ReleaseInfo? {
         var request = URLRequest(url: AppIdentity.releasesAPI)
         request.setValue("application/vnd.github+json", forHTTPHeaderField: "Accept")
-        request.setValue("Sortwell/\(AppIdentity.currentVersion)", forHTTPHeaderField: "User-Agent")
+        request.setValue("Sortly/\(AppIdentity.currentVersion)", forHTTPHeaderField: "User-Agent")
         request.timeoutInterval = 20
 
         do {
@@ -190,7 +190,7 @@ final class UpdateChecker: ObservableObject {
             let version = Version.normalized(release.tag_name)
             guard Version.isNewer(version, than: AppIdentity.currentVersion) else { return nil }
 
-            let expected = "Sortwell-\(version).zip"
+            let expected = "Sortly-\(version).zip"
             let package = release.assets.first { $0.name == expected }
                 ?? release.assets.first { $0.name.hasSuffix(".zip") }
             let checksums = release.assets.first { $0.name == "SHA256SUMS" }
@@ -215,7 +215,7 @@ final class UpdateChecker: ObservableObject {
         guard !busy else { return }
         guard let packageURL = release.packageURL else {
             state = .failed(
-                message: "This release doesn't include a Sortwell package yet. You can download it from GitHub.",
+                message: "This release doesn't include a Sortly package yet. You can download it from GitHub.",
                 pageURL: release.pageURL
             )
             return
@@ -332,7 +332,7 @@ final class UpdateChecker: ObservableObject {
         }
 
         let scriptURL = FileManager.default.temporaryDirectory
-            .appendingPathComponent("SortwellUpdate-\(UUID().uuidString).sh")
+            .appendingPathComponent("SortlyUpdate-\(UUID().uuidString).sh")
 
         let script = """
         #!/bin/bash
@@ -347,7 +347,7 @@ final class UpdateChecker: ObservableObject {
           sleep 0.2
         done
 
-        BACKUP="${TMPDIR:-/tmp}/Sortwell-backup-$$.app"
+        BACKUP="${TMPDIR:-/tmp}/Sortly-backup-$$.app"
         if mv "$DEST" "$BACKUP" 2>/dev/null; then
           if /usr/bin/ditto "$NEW" "$DEST"; then
             /usr/bin/xattr -dr com.apple.quarantine "$DEST" >/dev/null 2>&1 || true
@@ -380,7 +380,7 @@ final class UpdateChecker: ObservableObject {
 
     private static func makeWorkDirectory() throws -> URL {
         let directory = FileManager.default.temporaryDirectory
-            .appendingPathComponent("SortwellUpdate-\(UUID().uuidString)", isDirectory: true)
+            .appendingPathComponent("SortlyUpdate-\(UUID().uuidString)", isDirectory: true)
         try FileManager.default.createDirectory(at: directory, withIntermediateDirectories: true)
         return directory
     }
