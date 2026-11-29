@@ -110,12 +110,23 @@ app.
 
 ### Uninstalling
 
+The installer is the uninstaller — there's no `install.sh` file on your Mac to run
+(it was streamed straight into `bash`), so pipe it with the flag:
+
 ```bash
-bash install.sh --uninstall
+curl -fsSL https://github.com/landonring/Mac-Organizer/releases/latest/download/install.sh | bash -s -- --uninstall
 ```
 
-Or drag the app to the Trash. Your rules and history stay in
-`~/Library/Application Support/Mac Organizer` until you delete that folder too.
+That quits the app, deletes `/Applications/Mac Organizer.app`, and removes the login
+item. Your rules and history stay put — add `--purge` to delete those too:
+
+```bash
+curl -fsSL https://github.com/landonring/Mac-Organizer/releases/latest/download/install.sh | bash -s -- --uninstall --purge
+```
+
+If you do have the script on disk (after cloning the repo), `bash install.sh
+--uninstall` does the same thing. Dragging the app to the Trash also works, but it
+leaves the login item behind.
 
 ### Why there's no .dmg
 

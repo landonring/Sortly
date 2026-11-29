@@ -213,6 +213,7 @@ if [[ "$DO_LAUNCH" -eq 1 ]]; then
   info "Launched $APP_NAME"
 fi
 
+SELF_URL="${BASE_URL%/}/install.sh"
 cat <<EOF
 
   $APP_NAME $INSTALLED_VERSION ($INSTALLED_BUILD) is installed.
@@ -223,6 +224,6 @@ cat <<EOF
   It lives in the menu bar. The first time a rule points at your Desktop or
   Downloads, macOS asks for permission — allow it.
 
-  Update     re-run this script
-  Uninstall  bash install.sh --uninstall
+  Update     curl -fsSL $SELF_URL | bash
+  Uninstall  curl -fsSL $SELF_URL | bash -s -- --uninstall
 EOF
