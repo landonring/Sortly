@@ -1,0 +1,13 @@
+# Build output — published as a GitHub Release, never committed
+dist/
+.build/
+
+# Local-only folders
+.freebuff/
+.cloud-attachments/
+
+# macOS
+.DS_Store
+
+# Old-style packaging, no longer produced
+*.dmg

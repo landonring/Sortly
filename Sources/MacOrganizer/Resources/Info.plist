@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>CFBundleName</key>
+	<string>Mac Organizer</string>
+	<key>CFBundleDisplayName</key>
+	<string>Mac Organizer</string>
+	<key>CFBundleExecutable</key>
+	<string>MacOrganizer</string>
+	<key>CFBundleIdentifier</key>
+	<string>com.landonring.macorganizer</string>
+	<key>CFBundleIconFile</key>
+	<string>AppIcon</string>
+	<key>CFBundlePackageType</key>
+	<string>APPL</string>
+	<key>CFBundleShortVersionString</key>
+	<string>__VERSION__</string>
+	<key>CFBundleVersion</key>
+	<string>__BUILD__</string>
+	<key>LSMinimumSystemVersion</key>
+	<string>13.0</string>
+	<key>LSUIElement</key>
+	<true/>
+	<key>NSHighResolutionCapable</key>
+	<true/>
+	<key>NSSupportsAutomaticTermination</key>
+	<false/>
+	<key>NSSupportsSuddenTermination</key>
+	<false/>
+	<key>NSHumanReadableCopyright</key>
+	<string>Made for your Mac.</string>
+	<key>NSDesktopFolderUsageDescription</key>
+	<string>Mac Organizer moves files that match your rules out of your Desktop folder.</string>
+	<key>NSDocumentsFolderUsageDescription</key>
+	<string>Mac Organizer moves files that match your rules out of your Documents folder.</string>
+	<key>NSDownloadsFolderUsageDescription</key>
+	<string>Mac Organizer moves files that match your rules out of your Downloads folder.</string>
+	<key>NSRemovableVolumesUsageDescription</key>
+	<string>Mac Organizer watches folders on removable drives you point it at.</string>
+</dict>
+</plist>
