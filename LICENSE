@@ -1,0 +1,105 @@
+Mac Organizer License
+=====================
+
+Copyright (c) 2026 Landon Ring. All rights reserved.
+
+
+SUMMARY
+-------
+
+Mac Organizer is free to download, install and use. It is not free to republish.
+You may run it on any Mac you own or control, for as long as you like, at no cost.
+You may not redistribute it — not the source, not a build, not a modified copy —
+in any form or through any channel.
+
+
+1. PERMITTED USE
+----------------
+
+You are granted a worldwide, royalty-free, non-exclusive licence to:
+
+  a. download this software and install it on Macs that you own or control,
+     without limit on the number of machines or the length of time;
+
+  b. use it for personal purposes or for the internal business purposes of the
+     organisation you work for;
+
+  c. read the source code, and modify your own local copy, so long as every such
+     modified copy stays private and is used only under the terms of this
+     licence;
+
+  d. link to the project's public repository or download page so that others can
+     obtain the software from the original source.
+
+
+2. PROHIBITED USE
+-----------------
+
+You may not, and may not permit anyone else to:
+
+  a. republish, redistribute, mirror, re-host or otherwise make this software
+     available to third parties, in source or binary form, whether modified or
+     not — including by uploading it to another code repository, a website, a
+     file host, a package manager, a Homebrew tap, an app store, a torrent, or
+     any similar distribution channel;
+
+  b. distribute any build you compiled yourself from this source;
+
+  c. sell, rent, lease, sublicense or otherwise charge for this software, for
+     access to it, or for a product or service whose value derives substantially
+     from it;
+
+  d. bundle this software into another application, installer, disk image,
+     virtual machine image or hardware product;
+
+  e. remove, obscure or alter this licence or any copyright, attribution or
+     version notice contained in the software or its About window;
+
+  f. use the project's name, icon or the author's name in a way that suggests
+     sponsorship, endorsement or official status that does not exist.
+
+
+3. QUOTATION
+------------
+
+Short excerpts of the source code may be quoted in reviews, articles, tutorials,
+bug reports and technical discussion, provided the project is credited and the
+quotation is not a substitute for the software itself.
+
+
+4. NO WARRANTY
+--------------
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS
+FOR A PARTICULAR PURPOSE, TITLE AND NON-INFRINGEMENT. THE AUTHOR DOES NOT WARRANT
+THAT THE SOFTWARE WILL BE ERROR-FREE OR THAT IT WILL NOT MOVE, OVERWRITE OR
+OTHERWISE AFFECT YOUR FILES. YOU ARE RESPONSIBLE FOR YOUR OWN BACKUPS.
+
+
+5. LIMITATION OF LIABILITY
+--------------------------
+
+IN NO EVENT SHALL THE AUTHOR BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN
+CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE. THIS
+INCLUDES, WITHOUT LIMITATION, LOSS OF DATA, LOSS OF PROFITS, OR BUSINESS
+INTERRUPTION, EVEN IF THE AUTHOR HAS BEEN ADVISED OF THE POSSIBILITY OF SUCH
+DAMAGES.
+
+
+6. TERMINATION
+--------------
+
+The permissions in section 1 end automatically if you breach any term of this
+licence. On termination you must stop using the software and delete all copies
+you hold, including modified ones. Sections 2, 4, 5 and 7 survive termination.
+
+
+7. OTHER RIGHTS
+---------------
+
+This licence grants only the rights expressly listed in section 1; all other
+rights remain with the copyright holder. If you would like to redistribute,
+bundle or host this software, ask for written permission first — open an issue at
+https://github.com/landonring/Mac-Organizer/issues and we can talk.

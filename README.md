@@ -296,8 +296,18 @@ Sources/MacOrganizer/
 
 ## License
 
-No license has been chosen yet, so the code is currently all rights reserved. If you'd like to reuse
-it, open an issue and I'll add a permissive one.
+**Free to download and use. Not free to republish.**
+
+You can download Mac Organizer, install it on as many Macs as you own or control, use it for
+personal or internal work, keep it forever, and read or modify the source for your own private use —
+all at no cost.
+
+What you can't do is redistribute it: no re-uploading the source or a build to another repository,
+website, package manager or app store, no shipping it inside another product, and no selling it or
+charging for access to it. Modified copies stay private too.
+
+That's the whole agreement — the full text is in [LICENSE](LICENSE). If you want to redistribute or
+bundle it, open an issue and ask first.
 
 ---
 
