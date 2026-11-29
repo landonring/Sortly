@@ -11,13 +11,15 @@ final class PanelWindow: NSWindow {
 /// Shared so the SwiftUI content can square off its corners when the window fills
 /// the screen — otherwise the desktop shows through them.
 final class WindowState: ObservableObject {
-    @Published var isFullScreen = false
+    @Published var fillsScreen = false
 }
 
 struct WindowActions {
     var close: () -> Void = {}
     var minimize: () -> Void = {}
     var toggleFullScreen: () -> Void = {}
+    /// Grow to the desktop's usable area and back, the way a browser does.
+    var zoom: () -> Void = {}
 }
 
 /// Login-at-startup support: the system login item first, a LaunchAgent if macOS

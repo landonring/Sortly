@@ -87,7 +87,8 @@ badges, the app icon and the menu-bar icon all follow the palette; change it and
 - **Idle mode:** after a spell with no new files it stops listening for live changes and checks
   every 90 seconds instead, so it costs nothing while you're away.
 - Runs at login if you want it to.
-- Double-click the header for full screen.
+- Double-click the header to fill the desktop, the way a browser zooms — double-click
+  again to put it back. The green button still goes full screen.
 
 ---
 

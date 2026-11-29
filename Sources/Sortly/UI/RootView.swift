@@ -36,13 +36,13 @@ struct RootView: View {
                         startPoint: .top,
                         endPoint: .bottom
                     ),
-                    lineWidth: windowState.isFullScreen ? 0 : 1
+                    lineWidth: windowState.fillsScreen ? 0 : 1
                 )
         )
         .ignoresSafeArea()
         .tint(palette.accent)
         .environment(\.theme, AccentTheme(accent: palette.accent, soft: palette.accentSoft))
-        .animation(.easeOut(duration: 0.18), value: windowState.isFullScreen)
+        .animation(.easeOut(duration: 0.18), value: windowState.fillsScreen)
         .onAppear {
             if selection == nil { selection = store.rules.first?.id }
             applyPaneRequest()
@@ -98,7 +98,7 @@ struct RootView: View {
         }
         .padding(.horizontal, 18)
         .frame(height: 62)
-        .background(TitleBarDragHandler { actions.toggleFullScreen() })
+        .background(TitleBarDragHandler { actions.zoom() })
     }
 
     private var statusLine: String {
@@ -112,7 +112,7 @@ struct RootView: View {
     }
 
     private var cornerRadius: CGFloat {
-        windowState.isFullScreen ? 0 : Theme.radius
+        windowState.fillsScreen ? 0 : Theme.radius
     }
 
     private var selectedRule: Rule? {

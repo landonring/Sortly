@@ -21,6 +21,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate, NSMe
     private var window: PanelWindow?
     private let windowState = WindowState()
     private var frameBeforeFill: NSRect?
+    private var frameBeforeZoom: NSRect?
     private var paletteCancellable: AnyCancellable?
     private var updateCancellable: AnyCancellable?
     private let updateWindow = UpdateWindowController()
@@ -338,9 +339,36 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate, NSMe
         window?.orderOut(nil)
     }
 
-    /// Double-clicking the header (or the green button) fills every corner of the
-    /// screen. A borderless panel can decline the native Space transition, so fall
-    /// back to covering the screen's frame — either way the click does something.
+    /// Double-clicking the header zooms: the window grows to the desktop's usable
+    /// area — between the menu bar and the Dock, the way Chrome does it — and a
+    /// second double-click puts it back where it was.
+    private func toggleZoom() {
+        guard let window else { return }
+        guard !window.styleMask.contains(.fullScreen) else { return }
+        guard let screen = window.screen ?? NSScreen.main else { return }
+        let target = screen.visibleFrame
+
+        if let saved = frameBeforeZoom {
+            window.setFrame(saved, display: true, animate: true)
+            frameBeforeZoom = nil
+            windowState.fillsScreen = false
+            window.invalidateShadow()
+            return
+        }
+
+        let alreadyFilling = abs(window.frame.width - target.width) <= 2
+            && abs(window.frame.height - target.height) <= 2
+        guard !alreadyFilling else { return }
+
+        frameBeforeZoom = window.frame
+        window.setFrame(target, display: true, animate: true)
+        windowState.fillsScreen = true
+        window.invalidateShadow()
+    }
+
+    /// The green button still goes full screen the native way. A borderless panel can
+    /// decline the Space transition, so fall back to covering the screen's frame —
+    /// either way the click does something.
     private func toggleFullScreen() {
         guard let window else { return }
 
@@ -353,7 +381,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate, NSMe
         if let saved = frameBeforeFill {
             window.setFrame(saved, display: true, animate: true)
             frameBeforeFill = nil
-            windowState.isFullScreen = false
+            windowState.fillsScreen = false
             return
         }
 
@@ -366,17 +394,17 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate, NSMe
             guard window.frame.height < screen.frame.height - 4 else { return }
             self.frameBeforeFill = window.frame
             window.setFrame(screen.frame, display: true, animate: true)
-            self.windowState.isFullScreen = true
+            self.windowState.fillsScreen = true
         }
     }
 
     func windowDidEnterFullScreen(_ notification: Notification) {
-        windowState.isFullScreen = true
+        windowState.fillsScreen = true
         window?.invalidateShadow()
     }
 
     func windowDidExitFullScreen(_ notification: Notification) {
-        windowState.isFullScreen = false
+        windowState.fillsScreen = false
         window?.invalidateShadow()
     }
 
@@ -401,7 +429,8 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate, NSMe
         let actions = WindowActions(
             close: { [weak self] in self?.hideWindow() },
             minimize: { [weak self] in self?.window?.miniaturize(nil) },
-            toggleFullScreen: { [weak self] in self?.toggleFullScreen() }
+            toggleFullScreen: { [weak self] in self?.toggleFullScreen() },
+            zoom: { [weak self] in self?.toggleZoom() }
         )
         let root = RootView(store: store, engine: engine, actions: actions, windowState: windowState)
         let hosting = NSHostingView(rootView: root)
