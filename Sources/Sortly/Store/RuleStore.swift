@@ -76,6 +76,7 @@ final class RuleStore: ObservableObject {
     private var saveWork: DispatchWorkItem?
 
     init() {
+        LegacyMigration.runIfNeeded()
         load()
     }
 

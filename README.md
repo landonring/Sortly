@@ -109,6 +109,10 @@ What the script does, so there are no surprises:
 3. Verifies the app's code signature.
 4. Replaces any older copy in `/Applications` and opens the app.
 
+**Coming from Mac Organizer?** Run the same command. The installer moves your rules, activity log,
+totals and colours into Sortly, deletes `/Applications/Mac Organizer.app` and its old login item,
+then leaves nothing behind. Drag-installed copies do the same on their first launch.
+
 **The first time a rule points at your Desktop or Downloads, macOS asks permission** — click
 **Allow**. That's the standard "this app wants to watch your files" prompt; it's a one-time thing.
 
@@ -246,6 +250,7 @@ working exactly as it does now.
 | Two files want the same name | That's the **If that name already exists** option at the bottom of the rule: *Keep both*, *Replace*, or *Skip*. |
 | A move needs reversing | Activity pane → find the file → **Undo**. |
 | **Update** fails | The app has to be somewhere it can replace itself — `/Applications` is fine. If it still fails, run the one-line install command again; your rules stay. |
+| Upgrading from Mac Organizer | Rules, history and colours move across automatically — by the installer, or on Sortly's first launch if you installed it by hand. Folder permissions are tied to the app, so approve the Desktop/Downloads prompt once more. |
 | "Sortly is damaged" | The zip was unpacked and edited. Reinstall with `install.sh`, which verifies the signature. |
 
 Still stuck? [Open an issue](https://github.com/landonring/Sortly/issues) with your macOS

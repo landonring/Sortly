@@ -33,6 +33,8 @@ final class ThemePalette: ObservableObject {
     private static let softKey = "Sortly.accentSoftRGB"
 
     init() {
+        // A Mac Organizer install may still own the chosen colours.
+        LegacyMigration.runIfNeeded()
         accent = Self.load(key: Self.accentKey) ?? Self.presets[0].accent
         accentSoft = Self.load(key: Self.softKey) ?? Self.presets[0].soft
     }

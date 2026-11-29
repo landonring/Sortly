@@ -13,6 +13,10 @@ SCRIPT_VERSION="1.1.0"
 APP_NAME="Sortly"
 EXECUTABLE="Sortly"
 BUNDLE_ID="com.landonring.sortly"
+# The app this project used to be, which an install can take over.
+LEGACY_APP_NAME="Mac Organizer"
+LEGACY_EXECUTABLE="MacOrganizer"
+LEGACY_BUNDLE_ID="com.landonring.macorganizer"
 VERSION="${SORTLY_VERSION:-1.1.0}"
 DEFAULT_BASE_URL="https://github.com/landonring/Sortly/releases/latest/download"
 BASE_URL="${SORTLY_BASE_URL:-$DEFAULT_BASE_URL}"
@@ -48,6 +52,9 @@ Options:
   --checksum SHA256    verify the download against this hash
   -h, --help           show this help
   --version            show versions
+
+An existing $LEGACY_APP_NAME install is taken over: its rules and history move into
+$APP_NAME, and the old app and login item are removed.
 
 Environment:
   SORTLY_BASE_URL   download folder holding Sortly-$VERSION.zip + SHA256SUMS
@@ -101,6 +108,74 @@ remove_login_item() {
   local plist="$HOME/Library/LaunchAgents/$BUNDLE_ID.loginitem.plist"
   [[ -f "$plist" ]] && rm -f "$plist" && info "Removed login item"
   return 0
+}
+
+quit_legacy() {
+  osascript -e "tell application \"$LEGACY_APP_NAME\" to quit" >/dev/null 2>&1 || true
+  pkill -x "$LEGACY_EXECUTABLE" >/dev/null 2>&1 || true
+}
+
+
+has_rules() {
+  local dir="$1"
+  [[ -f "$dir/rules.json" ]] || return 1
+  /usr/bin/plutil -extract 0 raw -o - "$dir/rules.json" >/dev/null 2>&1
+}
+
+migrate_legacy_support() {
+  local old="$HOME/Library/Application Support/$LEGACY_APP_NAME"
+  local new="$HOME/Library/Application Support/$APP_NAME"
+  if [[ ! -d "$old" ]]; then
+    return 0
+  fi
+  if [[ ! -d "$new" ]] || ! has_rules "$new"; then
+    # Nothing of Sortly's own to protect — an empty rule list doesn't count.
+    if [[ -d "$new" ]] && [[ -n "$(ls -A "$new" 2>/dev/null)" ]]; then
+      mkdir -p "$new/.before-migration"
+      for file in "$new"/*.json; do
+        if [[ -f "$file" ]]; then
+          mv "$file" "$new/.before-migration/" 2>/dev/null || true
+        fi
+      done
+    fi
+    mkdir -p "$new"
+    if ditto "$old" "$new"; then
+      rm -rf "$old"
+      info "Moved your rules, activity and totals over from $LEGACY_APP_NAME"
+    else
+      warn "Couldn't move the old data folder — it is untouched at $old"
+    fi
+    return 0
+  fi
+  local parked="$new/imported-from-mac-organizer"
+  mkdir -p "$parked"
+  if ditto "$old" "$parked"; then
+    rm -rf "$old"
+    info "$APP_NAME already had data of its own; the $LEGACY_APP_NAME files are in $parked"
+  else
+    warn "Couldn't copy the old data folder — it is untouched at $old"
+  fi
+}
+
+remove_legacy_app() {
+  local removed=0
+  local dir
+  for dir in "$PREFIX" "/Applications" "$HOME/Applications"; do
+    if [[ -d "$dir/$LEGACY_APP_NAME.app" ]]; then
+      if rm -rf "$dir/$LEGACY_APP_NAME.app"; then
+        info "Removed $dir/$LEGACY_APP_NAME.app"
+        removed=1
+      fi
+    fi
+  done
+  local plist="$HOME/Library/LaunchAgents/$LEGACY_BUNDLE_ID.loginitem.plist"
+  if [[ -f "$plist" ]]; then
+    rm -f "$plist"
+    info "Removed the old login item"
+  fi
+  if [[ "$removed" -eq 1 ]]; then
+    info "macOS may still list $LEGACY_APP_NAME under Login Items — switch it off there if it lingers."
+  fi
 }
 
 # ---------------------------------------------------------------- uninstall
@@ -195,6 +270,7 @@ esac
 mkdir -p "$PREFIX" || die "Can't create $PREFIX"
 info "Installing to $DEST"
 quit_running
+quit_legacy
 rm -rf "$DEST"
 ditto "$APP_SRC" "$DEST" || die "Copy failed."
 xattr -dr com.apple.quarantine "$DEST" >/dev/null 2>&1 || true
@@ -204,6 +280,9 @@ if codesign --verify --deep --strict "$DEST" >/dev/null 2>&1; then
 else
   warn "Signature check failed — the app may still open, but the download could be damaged."
 fi
+
+migrate_legacy_support
+remove_legacy_app
 
 INSTALLED_VERSION="$(/usr/libexec/PlistBuddy -c 'Print :CFBundleShortVersionString' "$DEST/Contents/Info.plist" 2>/dev/null || echo unknown)"
 INSTALLED_BUILD="$(/usr/libexec/PlistBuddy -c 'Print :CFBundleVersion' "$DEST/Contents/Info.plist" 2>/dev/null || echo unknown)"
