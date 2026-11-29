@@ -23,20 +23,6 @@ struct RootView: View {
         ZStack {
             VibrancyBackground()
 
-            // Two soft accent washes give the glass some depth.
-            Circle()
-                .fill(palette.accent.opacity(0.16))
-                .frame(width: 420, height: 420)
-                .blur(radius: 110)
-                .offset(x: -330, y: -300)
-                .allowsHitTesting(false)
-            Circle()
-                .fill(palette.accentSoft.opacity(0.13))
-                .frame(width: 380, height: 380)
-                .blur(radius: 120)
-                .offset(x: 380, y: 300)
-                .allowsHitTesting(false)
-
             content
         }
         .frame(maxWidth: .infinity, maxHeight: .infinity)
