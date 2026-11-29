@@ -1,4 +1,8 @@
-# Mac Organizer
+<p align="center">
+  <img src="Sources/Sortwell/Resources/icon-1024.png" alt="Sortwell app icon" width="144">
+</p>
+
+# Sortwell
 
 <p align="center">
   <a href="https://github.com/landonring/Mac-Organizer/releases/latest"><img alt="Download the latest release" src="https://img.shields.io/badge/download-latest_release-2ea44f?style=for-the-badge"></a>
@@ -14,7 +18,7 @@
 </p>
 
 <p align="center">
-  <img src="docs/rules.png" alt="Mac Organizer main window with the 3D prints rule open" width="860">
+  <img src="docs/rules.png" alt="Sortwell main window with the 3D prints rule open" width="860">
 </p>
 
 ---
@@ -26,7 +30,7 @@ you call the one where screenshots pile up. You know what should happen to each 
 goes with the other 3D prints, the invoice goes to accounting, the screenshot goes to the folder you
 actually look in — but doing it by hand is the kind of five-second chore you never get around to.
 
-Mac Organizer is that chore, removed. You describe a rule once:
+Sortwell is that chore, removed. You describe a rule once:
 
 > *"When a file ending in `3mf, step, stl` arrives in **Desktop**, move it to **3D Prints**."*
 
@@ -90,12 +94,12 @@ One command in Terminal. Copy it, paste it, press Return.
 curl -fsSL https://github.com/landonring/Mac-Organizer/releases/latest/download/install.sh | bash
 ```
 
-That's the whole install. It takes a few seconds and puts **Mac Organizer.app** in `/Applications`,
+That's the whole install. It takes a few seconds and puts **Sortwell.app** in `/Applications`,
 then launches it.
 
 What the script does, so there are no surprises:
 
-1. Downloads `MacOrganizer-<version>.zip` from the latest release.
+1. Downloads `Sortwell-<version>.zip` from the latest release.
 2. Checks it against the published `SHA256SUMS` and stops if they don't match.
 3. Verifies the app's code signature.
 4. Replaces any older copy in `/Applications` and opens the app.
@@ -117,7 +121,7 @@ The installer is the uninstaller — there's no `install.sh` file on your Mac to
 curl -fsSL https://github.com/landonring/Mac-Organizer/releases/latest/download/install.sh | bash -s -- --uninstall
 ```
 
-That quits the app, deletes `/Applications/Mac Organizer.app`, and removes the login
+That quits the app, deletes `/Applications/Sortwell.app`, and removes the login
 item. Your rules and history stay put — add `--purge` to delete those too:
 
 ```bash
@@ -140,14 +144,14 @@ works with a free Apple developer certificate. If the app ever does complain (fo
 you copied it from a download by hand), clear it with:
 
 ```bash
-xattr -dr com.apple.quarantine "/Applications/Mac Organizer.app"
+xattr -dr com.apple.quarantine "/Applications/Sortwell.app"
 ```
 
 ---
 
 ## Your first rule
 
-1. Click the Mac Organizer icon in the menu bar and choose **Open window** (or click the app in
+1. Click the Sortwell icon in the menu bar and choose **Open window** (or click the app in
    `/Applications`).
 2. Press **+** in the top-right corner.
 3. Under **When a file arrives in**, click **Change** and pick the folder to watch — **Desktop** is
@@ -199,7 +203,7 @@ break, and **Quit**.
 Everything is plain JSON in one folder — nothing hidden, nothing synced anywhere:
 
 ```
-~/Library/Application Support/Mac Organizer/
+~/Library/Application Support/Sortwell/
 ├── rules.json      your rules
 ├── activity.json   the log of moves (with the info needed to undo them)
 └── stats.json      running totals
@@ -208,7 +212,7 @@ Everything is plain JSON in one folder — nothing hidden, nothing synced anywhe
 Settings → **Reveal Data Folder** opens it. Copy it to move your setup to another Mac. Delete it to
 start from scratch.
 
-Mac Organizer never reads file *contents*, never talks to the network, and has no accounts, no
+Sortwell never reads file *contents*, never talks to the network, and has no accounts, no
 telemetry, and no update pings.
 
 ---
@@ -218,12 +222,12 @@ telemetry, and no update pings.
 | Symptom | Fix |
 |---|---|
 | Nothing moves when a file arrives | Check the rule's switch is on and the app isn't **Paused** (menu bar → Pause / Resume). Then confirm the source folder is the one the file actually landed in. |
-| Files are ignored in Desktop or Downloads | macOS denied folder access. System Settings → Privacy & Security → **Files and Folders** → Mac Organizer → enable the folder (or run it once and click **Allow** on the prompt). |
+| Files are ignored in Desktop or Downloads | macOS denied folder access. System Settings → Privacy & Security → **Files and Folders** → Sortwell → enable the folder (or run it once and click **Allow** on the prompt). |
 | "Apple could not verify…" | The app was copied from a download without going through `install.sh`, so it kept its quarantine flag. Run the `xattr` command above, or reinstall with the script. |
 | It doesn't start after login | Turn **Open at login** off and on again in Settings — macOS sometimes drops the login item when the app is replaced. |
 | Two files want the same name | That's the **If that name already exists** option at the bottom of the rule: *Keep both*, *Replace*, or *Skip*. |
 | A move needs reversing | Activity pane → find the file → **Undo**. |
-| "Mac Organizer is damaged" | The zip was unpacked and edited. Reinstall with `install.sh`, which verifies the signature. |
+| "Sortwell is damaged" | The zip was unpacked and edited. Reinstall with `install.sh`, which verifies the signature. |
 
 Still stuck? [Open an issue](https://github.com/landonring/Mac-Organizer/issues) with your macOS
 version and what the rule looked like.
@@ -244,9 +248,9 @@ cd Mac-Organizer
 `build.sh` produces `dist/`:
 
 ```
-dist/Mac Organizer.app        ready to run
-dist/MacOrganizer-1.1.0.zip   the release artifact
-dist/SHA256SUMS               its checksum
+dist/Sortwell.app          ready to run
+dist/Sortwell-1.1.0.zip    the release artifact
+dist/SHA256SUMS            its checksum
 ```
 
 It compiles `arm64` and `x86_64` separately and merges them with `lipo`, so the result runs natively
@@ -265,15 +269,15 @@ on both Intel and Apple Silicon.
 To notarize:
 
 ```bash
-xcrun notarytool store-credentials macorganizer \
+xcrun notarytool store-credentials sortwell \
   --apple-id you@example.com --team-id XXXXXXXXXX --password app-specific-password
-NOTARY_PROFILE=macorganizer ./build.sh
+NOTARY_PROFILE=sortwell ./build.sh
 ```
 
 ### Installing a build you made
 
 ```bash
-bash install.sh "dist/MacOrganizer-1.1.0.zip"
+bash install.sh "dist/Sortwell-1.1.0.zip"
 ```
 
 The same script that people download, pointed at a local file. It checks the checksum and signature
@@ -284,7 +288,7 @@ before touching `/Applications`.
 Attach these three files to a GitHub release tagged `vX.Y.Z`:
 
 - `install.sh`
-- `MacOrganizer-X.Y.Z.zip`
+- `Sortwell-X.Y.Z.zip`
 - `SHA256SUMS`
 
 That's what the one-line installer downloads, so a release without them leaves the install command
@@ -293,7 +297,7 @@ pointing at nothing.
 ### Project layout
 
 ```
-Sources/MacOrganizer/
+Sources/Sortwell/
 ├── App/        app lifecycle, menu bar, window, runtime icon drawing
 ├── Engine/     folder watching, matching, moving, sweeps
 ├── Models/     Rule, ActivityEntry, SortingStats
@@ -309,7 +313,7 @@ Sources/MacOrganizer/
 
 **Free to download and use. Not free to republish.**
 
-You can download Mac Organizer, install it on as many Macs as you own or control, use it for
+You can download Sortwell, install it on as many Macs as you own or control, use it for
 personal or internal work, keep it forever, and read or modify the source for your own private use —
 all at no cost.
 
@@ -323,3 +327,5 @@ bundle it, open an issue and ask first.
 ---
 
 <p align="center"><sub>Made for people whose Desktop is a to-do list.</sub></p>
+
+<p align="center"><sub>Built with <a href="https://freebuff.com/?ref=ref-d2668242-e8dc-4a64-9b1d-12246cdd8f1d&via=rewards_link">Freebuff</a> — the coding agent it was written with.</sub></p>

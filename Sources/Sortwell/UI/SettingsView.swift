@@ -165,10 +165,10 @@ struct SettingsView: View {
     private var aboutSection: some View {
         VStack(alignment: .leading, spacing: 4) {
             FieldLabel(text: "About")
-            Text("Mac Organizer \(version) · runs in the menu bar")
+            Text("Sortwell \(version) · runs in the menu bar")
                 .font(.system(size: 11))
                 .foregroundStyle(.secondary)
-            Text("Rules, activity and totals live in ~/Library/Application Support/Mac Organizer.")
+            Text("Rules, activity and totals live in ~/Library/Application Support/Sortwell.")
                 .font(.system(size: 10))
                 .foregroundStyle(.tertiary)
                 .fixedSize(horizontal: false, vertical: true)

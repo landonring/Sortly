@@ -25,7 +25,7 @@ struct WindowActions {
 /// with a free development certificate).
 final class LoginItemManager {
     static let shared = LoginItemManager()
-    private let agentLabel = "com.landonring.macorganizer.loginitem"
+    private let agentLabel = "com.landonring.sortwell.loginitem"
 
     var agentPlistPath: String {
         FileManager.default.homeDirectoryForCurrentUser

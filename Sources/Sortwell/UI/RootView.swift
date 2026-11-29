@@ -82,7 +82,7 @@ struct RootView: View {
             AppMark(size: 28).padding(.leading, 4)
 
             VStack(alignment: .leading, spacing: 1) {
-                Text("Mac Organizer")
+                Text("Sortwell")
                     .font(.system(size: 13.5, weight: .semibold))
                 Text(statusLine)
                     .font(.system(size: 10.5))

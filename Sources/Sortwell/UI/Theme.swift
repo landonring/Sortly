@@ -29,8 +29,8 @@ final class ThemePalette: ObservableObject {
         ThemePreset(id: "graphite", name: "Graphite", accentRGB: [0.42, 0.45, 0.52], softRGB: [0.62, 0.66, 0.74])
     ]
 
-    private static let accentKey = "MacOrganizer.accentRGB"
-    private static let softKey = "MacOrganizer.accentSoftRGB"
+    private static let accentKey = "Sortwell.accentRGB"
+    private static let softKey = "Sortwell.accentSoftRGB"
 
     init() {
         accent = Self.load(key: Self.accentKey) ?? Self.presets[0].accent

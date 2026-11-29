@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Builds Mac Organizer.app, signs it, and produces a universal zip + checksums.
+# Builds Sortwell.app, signs it, and produces a universal zip + checksums.
 # No .dmg on purpose: a downloaded disk image is quarantined, so Gatekeeper blocks
 # it on other Macs. The zip is installed by install.sh, which never gets that flag.
 #
@@ -9,15 +9,15 @@
 set -euo pipefail
 cd "$(dirname "$0")"
 
-APP_NAME="Mac Organizer"
-EXECUTABLE="MacOrganizer"
-BUNDLE_ID="com.landonring.macorganizer"
+APP_NAME="Sortwell"
+EXECUTABLE="Sortwell"
+BUNDLE_ID="com.landonring.sortwell"
 VERSION="${VERSION:-1.1.0}"
 BUILD_NUMBER="${BUILD_NUMBER:-$(date +%Y%m%d%H%M)}"
 DIST="dist"
-RESOURCES="Sources/MacOrganizer/Resources"
+RESOURCES="Sources/Sortwell/Resources"
 APP="$DIST/$APP_NAME.app"
-ZIP="$DIST/MacOrganizer-$VERSION.zip"
+ZIP="$DIST/Sortwell-$VERSION.zip"
 
 step() { printf '\033[1;34m▸\033[0m %s\n' "$*"; }
 note() { printf '  %s\n' "$*"; }

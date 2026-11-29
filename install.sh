@@ -1,8 +1,8 @@
 #!/usr/bin/env bash
-# Mac Organizer installer / updater / uninstaller.
+# Sortwell installer / updater / uninstaller.
 #
 #   curl -fsSL https://your-host/install.sh | bash
-#   bash install.sh ./MacOrganizer-1.1.0.zip
+#   bash install.sh ./Sortwell-1.1.0.zip
 #   bash install.sh --uninstall
 #
 # Files fetched with curl carry no quarantine flag, so Gatekeeper doesn't block the
@@ -10,12 +10,12 @@
 set -euo pipefail
 
 SCRIPT_VERSION="1.1.0"
-APP_NAME="Mac Organizer"
-EXECUTABLE="MacOrganizer"
-BUNDLE_ID="com.landonring.macorganizer"
-VERSION="${MACORGANIZER_VERSION:-1.1.0}"
+APP_NAME="Sortwell"
+EXECUTABLE="Sortwell"
+BUNDLE_ID="com.landonring.sortwell"
+VERSION="${SORTWELL_VERSION:-1.1.0}"
 DEFAULT_BASE_URL="https://github.com/landonring/Mac-Organizer/releases/latest/download"
-BASE_URL="${MACORGANIZER_BASE_URL:-$DEFAULT_BASE_URL}"
+BASE_URL="${SORTWELL_BASE_URL:-$DEFAULT_BASE_URL}"
 
 PREFIX=""
 DO_LAUNCH=1
@@ -31,7 +31,7 @@ die()  { printf '\033[1;31merror:\033[0m %s\n' "$*" >&2; exit 1; }
 
 usage() {
   cat <<EOF
-Mac Organizer installer $SCRIPT_VERSION
+Sortwell installer $SCRIPT_VERSION
 
 Usage: install.sh [options] [path-or-url]
 
@@ -50,9 +50,9 @@ Options:
   --version            show versions
 
 Environment:
-  MACORGANIZER_BASE_URL   download folder holding MacOrganizer-$VERSION.zip + SHA256SUMS
+  SORTWELL_BASE_URL   download folder holding Sortwell-$VERSION.zip + SHA256SUMS
                           (default: $DEFAULT_BASE_URL)
-  MACORGANIZER_VERSION    version to fetch (default $VERSION)
+  SORTWELL_VERSION    version to fetch (default $VERSION)
 EOF
 }
 
@@ -71,7 +71,7 @@ while [[ $# -gt 0 ]]; do
   esac
 done
 
-[[ "$(uname -s)" == "Darwin" ]] || die "Mac Organizer only runs on macOS."
+[[ "$(uname -s)" == "Darwin" ]] || die "Sortwell only runs on macOS."
 
 ARCH="$(uname -m)"
 case "$ARCH" in
@@ -115,16 +115,16 @@ if [[ "$DO_UNINSTALL" -eq 1 ]]; then
   fi
   remove_login_item
   if [[ "$DO_PURGE" -eq 1 ]]; then
-    rm -rf "$HOME/Library/Application Support/Mac Organizer"
+    rm -rf "$HOME/Library/Application Support/Sortwell"
     info "Deleted saved rules and history"
   else
-    info "Saved rules kept in ~/Library/Application Support/Mac Organizer"
+    info "Saved rules kept in ~/Library/Application Support/Sortwell"
   fi
   exit 0
 fi
 
 # ---------------------------------------------------------------- source
-TMP="$(mktemp -d "${TMPDIR:-/tmp}/macorganizer.XXXXXX")"
+TMP="$(mktemp -d "${TMPDIR:-/tmp}/sortwell.XXXXXX")"
 cleanup() {
   rm -rf "$TMP"
 }
@@ -144,14 +144,14 @@ if [[ -n "$SOURCE_ARG" ]]; then
       ;;
   esac
 elif [[ -n "$BASE_URL" ]]; then
-  ZIP_URL="${BASE_URL%/}/MacOrganizer-$VERSION.zip"
+  ZIP_URL="${BASE_URL%/}/Sortwell-$VERSION.zip"
 else
-  die "No download source. Pass a local .zip path, a URL, or set MACORGANIZER_BASE_URL."
+  die "No download source. Pass a local .zip path, a URL, or set SORTWELL_BASE_URL."
 fi
 
 if [[ -z "$PKG" ]]; then
   FILENAME="$(basename "${ZIP_URL%%\?*}")"
-  [[ -n "$FILENAME" ]] || FILENAME="MacOrganizer-$VERSION.zip"
+  [[ -n "$FILENAME" ]] || FILENAME="Sortwell-$VERSION.zip"
   PKG="$TMP/$FILENAME"
   info "Downloading $ZIP_URL"
   curl -fL --retry 3 --progress-bar -o "$PKG" "$ZIP_URL" || die "Download failed."
@@ -219,7 +219,7 @@ cat <<EOF
   $APP_NAME $INSTALLED_VERSION ($INSTALLED_BUILD) is installed.
 
   Location   $DEST
-  Rules      ~/Library/Application Support/Mac Organizer
+  Rules      ~/Library/Application Support/Sortwell
 
   It lives in the menu bar. The first time a rule points at your Desktop or
   Downloads, macOS asks for permission — allow it.

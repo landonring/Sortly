@@ -2,15 +2,15 @@
 import PackageDescription
 
 let package = Package(
-    name: "MacOrganizer",
+    name: "Sortwell",
     platforms: [.macOS(.v13)],
     products: [
-        .executable(name: "MacOrganizer", targets: ["MacOrganizer"])
+        .executable(name: "Sortwell", targets: ["Sortwell"])
     ],
     targets: [
         .executableTarget(
-            name: "MacOrganizer",
-            path: "Sources/MacOrganizer",
+            name: "Sortwell",
+            path: "Sources/Sortwell",
             exclude: ["Resources"],
             swiftSettings: [.swiftLanguageMode(.v5)]
         )
