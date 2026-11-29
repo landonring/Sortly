@@ -13,12 +13,13 @@ Native Swift + SwiftUI. No dependencies, no sandbox, no telemetry.
 ### One line (recommended)
 
 ```bash
-curl -fsSL https://your-host/install.sh | bash
+curl -fsSL https://github.com/landonring/Mac-Organizer/releases/latest/download/install.sh | bash
 ```
 
-Set `MACORGANIZER_BASE_URL` in `install.sh` (or in your environment) to the folder
-hosting `MacOrganizer-<version>.zip` and `SHA256SUMS` — a GitHub Release, an S3
-bucket, any static host. Re-running the same command updates the app.
+The script downloads `MacOrganizer-<version>.zip` and `SHA256SUMS` from the same
+release, verifies the hash, installs into `/Applications` and launches it.
+Re-running the same command updates the app. Override the source with
+`MACORGANIZER_BASE_URL` if you mirror the files somewhere else.
 
 ### From a file you already have
 
@@ -32,7 +33,7 @@ bash install.sh --uninstall --purge                     # remove rules and histo
 ### Without the script
 
 ```bash
-curl -fLO https://your-host/MacOrganizer-1.1.0.zip
+curl -fLO https://github.com/landonring/Mac-Organizer/releases/latest/download/MacOrganizer-1.1.0.zip
 ditto -x -k MacOrganizer-1.1.0.zip /tmp/mo && cp -R "/tmp/mo/Mac Organizer.app" /Applications/
 xattr -dr com.apple.quarantine "/Applications/Mac Organizer.app"
 open -a "Mac Organizer"

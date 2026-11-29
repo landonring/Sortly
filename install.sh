@@ -14,7 +14,8 @@ APP_NAME="Mac Organizer"
 EXECUTABLE="MacOrganizer"
 BUNDLE_ID="com.landonring.macorganizer"
 VERSION="${MACORGANIZER_VERSION:-1.1.0}"
-BASE_URL="${MACORGANIZER_BASE_URL:-}"
+DEFAULT_BASE_URL="https://github.com/landonring/Mac-Organizer/releases/latest/download"
+BASE_URL="${MACORGANIZER_BASE_URL:-$DEFAULT_BASE_URL}"
 
 PREFIX=""
 DO_LAUNCH=1
@@ -34,7 +35,7 @@ Mac Organizer installer $SCRIPT_VERSION
 
 Usage: install.sh [options] [path-or-url]
 
-  (no argument)        download from \$MACORGANIZER_BASE_URL
+  (no argument)        download from the latest GitHub release
   ./file.zip           install from a local package
   https://…            install from an explicit URL
 
@@ -50,6 +51,7 @@ Options:
 
 Environment:
   MACORGANIZER_BASE_URL   download folder holding MacOrganizer-$VERSION.zip + SHA256SUMS
+                          (default: $DEFAULT_BASE_URL)
   MACORGANIZER_VERSION    version to fetch (default $VERSION)
 EOF
 }
